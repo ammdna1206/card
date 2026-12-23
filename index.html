@@ -161,7 +161,7 @@ dialog::backdrop{background:rgba(42,11,11,.65)}
 
   <div class="sections">
     <section class="panel about"><h2>專業簡介</h2><p id="aboutContent">陳凰珠教授於大學企管系任教超過 15 年，擅長撰寫教學型個案，並在新竹市經營「緣圓坊喜餅總匯」逾 30 年，專精婚禮習俗解析與送禮規劃。</p></section>
-    <section class="panel wins"><h2>關鍵成就</h2><ul id="achievementList"><li>發表教學型個案<b>3篇</b>，刊登於中山管理評論（TSSCI）與管理個案評論</li><li>元智大學管理學院行銷博士</li><li>教育部部定助理教授</li><li>茶陶文創碩士</li><li>茶葉感官品評中級證照</li><li>勞委會製茶技術士</li></ul></section>
+    <section class="panel wins"><h2>關鍵成就</h2><ul id="achievementList"><li>發表教學型個案<b>3篇</b>，刊登於中山管理評論（TSSCI）與管理個案評論</li><li>教育部部定助理教授</li><li>元智大學管理學院行銷博士</li><li>茶陶文創碩士</li><li>茶葉感官品評中級證照</li><li>勞委會製茶技術士</li></ul></section>
     <section class="panel ai">
       <h2>AI 智能助教</h2>
       <form id="diagForm">
@@ -178,6 +178,12 @@ dialog::backdrop{background:rgba(42,11,11,.65)}
 
 <dialog id="contact-modal" aria-labelledby="contactTitle"><div class="sheet">
   <div class="head"><h2 id="contactTitle">聯絡陳教授</h2><button class="close" type="button" data-close aria-label="關閉視窗"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form id="contactForm">
+    <div class="field"><label for="qName">您的姓名</label><input id="qName" type="text" autocomplete="name" maxlength="80" required></div>
+    <div class="field"><label for="qContact">您的電話、LINE ID 或 Email</label><input id="qContact" type="text" maxlength="200" placeholder="填一種就好" required></div>
+    <div class="field"><label for="qType">諮詢類型</label><select id="qType" required><option value="">請選擇</option><option>教學個案</option><option>喜餅婚禮</option><option>其他</option></select></div>
+    <p class="note">按下 LINE 或 Email 會先登記以上資料，僅用於回覆這次諮詢。</p>
+  </form>
   <div class="links">
     <a class="link hidden" id="lineLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-5 7.500-9 9.500V18c-5 0-9-3-9-7s4-7 9-7z"/></svg><span><b>LINE</b></span></a>
     <a class="link" id="mailLink" href="mailto:ammdna1206@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Email</b><span id="mailText">ammdna1206@gmail.com</span></span></a>
@@ -269,16 +275,35 @@ fetch(CSV_URL).then(r => { if (!r.ok) throw new Error(r.status); return r.text()
 // 直接開啟時用 google.script.run；嵌在協作平台時改用網址傳送
 function callServer(action, data) {
   if (window.google && google.script && google.script.run) {
-    const fn = action === 'booking' ? 'processConsultation' : 'callGeminiOnServer';
+    const fn = { booking: 'processConsultation', contact: 'processContact', ai: 'callGeminiOnServer' }[action];
     return new Promise((resolve, reject) => google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](data));
   }
-  return fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, data }) }).then(r => r.json());
+  return fetch(API_URL, { method: 'POST', keepalive: true, body: JSON.stringify({ action, data }) }).then(r => r.json());
 }
 
 document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => $(b.dataset.open).showModal()));
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
   if (e.target === d || e.target.closest('[data-close]')) d.close();
 }));
+
+// 按 LINE 或 Email：先檢查資料，再於背景登記，同時照常開啟連結（不等登記完成，避免被瀏覽器擋下）
+const sentContacts = new Set();
+function contactClick(e, channel) {
+  if (!$('contactForm').reportValidity()) { e.preventDefault(); return; }
+  const data = { name: $('qName').value, contact: $('qContact').value, type: $('qType').value, channel };
+  const key = JSON.stringify(data);
+  if (!sentContacts.has(key)) {
+    sentContacts.add(key);
+    callServer('contact', data)
+      .then(res => { if (!res || res.status !== 'success') throw new Error(res && res.message); })
+      .catch(err => { sentContacts.delete(key); console.error('聯絡登記失敗', err); });
+  }
+  $('contact-modal').close();
+  showToast('正在開啟 ' + channel);
+}
+$('lineLink').addEventListener('click', e => contactClick(e, 'LINE'));
+$('mailLink').addEventListener('click', e => contactClick(e, 'Email'));
+$('contactForm').addEventListener('submit', e => e.preventDefault());
 
 $('consultForm').addEventListener('submit', async e => {
   e.preventDefault();
