@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陳緣圓教授 | 數位名片</title>
+<meta name="description" content="大學教授 / 緣圓坊。TSSCI 期刊、教學型個案，喜餅產業專家。點開即可預約諮詢。">
+<meta name="theme-color" content="#CF1F1F">
+<link rel="canonical" href="https://ammdna1206.github.io/card/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23CF1F1F'/%3E%3Ccircle cx='12' cy='16' r='8' fill='%23FFBE2E'/%3E%3Ccircle cx='20' cy='16' r='8' fill='%23FF93A8'/%3E%3Cpath d='M16 9.1a8 8 0 0 1 0 13.800 8 8 0 0 1 0-13.800' fill='%23FFE3B8'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://ammdna1206.github.io/card/">
+<meta property="og:title" content="陳緣圓教授 | 數位名片">
+<meta property="og:description" content="大學教授 / 緣圓坊。TSSCI 期刊、教學型個案，喜餅產業專家。點開即可預約諮詢。">
+<meta property="og:image" content="https://ammdna1206.github.io/card/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2A0B0B;--red:#CF1F1F;--red-deep:#A81414;--gold:#FFBE2E;--pink:#FF93A8;--cream:#FFF6E9;--muted:#5E4038;--line:#EBD9C4;--ok:#1F6B42;--bad:#A81414}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans TC',system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.7}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.page{max-width:560px;margin:0 auto}
+
+/* 主視覺：兩個圓相遇，「緣」正好落在交疊處 */
+.hero{container-type:inline-size;position:relative;overflow:hidden;background:var(--red);color:#fff;padding:20px 20px 28px}
+.hero :focus-visible{outline-color:#fff}
+.meet{position:relative;height:62cqw;margin:0 -20px}
+.discs{position:absolute;inset:0;isolation:isolate}
+.disc{position:absolute;left:50%;top:50%;width:60cqw;height:60cqw;margin:-30cqw 0 0 -30cqw;border-radius:50%}
+.disc i{display:block;width:100%;height:100%;border-radius:50%}
+.d1{transform:translateX(-18cqw)}
+.d2{transform:translateX(18cqw);mix-blend-mode:screen}
+.d1 i{background:var(--gold)}
+.d2 i{background:var(--pink)}
+.ripple{position:absolute;left:50%;top:50%;width:60cqw;height:60cqw;margin:-30cqw 0 0 -30cqw;border:2px solid var(--gold);border-radius:50%;opacity:0}
+h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 22cqw/1 'Noto Serif TC',serif;color:var(--ink);white-space:nowrap}
+h1 span{display:block;width:1.05em;text-align:center}
+h1.long{font-size:13cqw}
+.id{display:flex;align-items:center;gap:14px;margin-top:14px}
+.avatar{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.en{font-size:17px;font-weight:500;letter-spacing:.02em}
+.title{font-size:22px;line-height:1.4;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span{font-size:15px;font-weight:500;line-height:1.4;padding:5px 12px;border-radius:99px;background:var(--red-deep);color:#fff}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 14px;border-radius:99px;border:2px solid transparent;font-size:16px;font-weight:700;text-decoration:none;transition:transform .15s,background-color .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.65;cursor:default}
+.btn svg{width:20px;height:20px;flex:none}
+.primary{background:var(--gold);color:var(--ink)}
+.primary:hover{background:#FFD064}
+.actions .primary{grid-column:1/-1;min-height:62px;font-size:20px}
+.ghost{background:transparent;border-color:#fff;color:#fff}
+.ghost:hover{background:var(--red-deep)}
+.dark{background:var(--ink);color:#fff;width:100%}
+.dark:hover{background:#4A1A1A}
+
+.panel{padding:32px 20px}
+h2{font:900 26px/1.3 'Noto Serif TC',serif;margin-bottom:12px}
+.about p{text-wrap:pretty;font-size:17px;line-height:1.85}
+.wins{background:var(--gold)}
+ul{list-style:none;padding:0;display:grid;gap:12px}
+li{font-size:18px;font-weight:700;line-height:1.5}
+li b{font:900 46px/1.15 'Noto Serif TC',serif;color:var(--red-deep);margin:0 4px}
+.ai{background:var(--pink);padding-bottom:112px}
+label{display:block;font-size:16px;font-weight:500;margin-bottom:6px}
+input,textarea{width:100%;padding:13px 16px;font-size:16px;background:#fff;border:2px solid var(--ink);border-radius:16px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
+.ai .dark{margin-top:12px;min-height:56px}
+.answer{margin-top:16px;padding:18px;background:#fff;border-radius:16px;overflow-wrap:anywhere}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--red);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.bar.show{transform:none;visibility:visible}
+.bar .btn{width:100%;max-width:520px;margin:0 auto;min-height:54px;font-size:18px}
+
+dialog{border:0;padding:0;color:inherit;background:var(--cream);width:100%;max-width:480px;max-height:94%;margin:auto auto 0;border-radius:28px 28px 0 0;overflow:auto}
+dialog[open]{animation:up .28s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:rgba(42,11,11,.65)}
+.sheet{padding:18px 20px 26px}
+.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.head h2{margin:0}
+.close{width:46px;height:46px;margin-right:-8px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
+.close:hover{background:var(--line)}
+.close svg{width:24px;height:24px}
+.field{margin-bottom:14px}
+.sheet .primary{width:100%;min-height:58px;font-size:18px}
+.error{color:var(--bad);font-weight:700;margin-bottom:12px}
+.links{display:grid;gap:12px}
+.link{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 18px;background:#fff;border:2px solid var(--ink);border-radius:18px;text-decoration:none}
+.link:hover{background:var(--gold)}
+.link svg{width:28px;height:28px;flex:none}
+.link b{display:block;line-height:1.4}
+.link span span{font-size:16px;overflow-wrap:anywhere;user-select:all}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100% - 32px);padding:12px 22px;border-radius:99px;background:var(--ok);color:#fff;font-weight:700;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.toast.show{opacity:1;visibility:visible}
+
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@keyframes fromL{from{transform:translateX(-95cqw)}}
+@keyframes fromR{from{transform:translateX(95cqw)}}
+@keyframes rise{from{transform:translateY(.45em) scale(.7);opacity:0}}
+@keyframes ripple{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes breatheL{to{transform:translateX(-2.2cqw)}}
+@keyframes breatheR{to{transform:translateX(2.2cqw)}}
+@media(prefers-reduced-motion:no-preference){
+ .d1{animation:fromL .9s cubic-bezier(.2,.9,.25,1) backwards}
+ .d2{animation:fromR .9s cubic-bezier(.2,.9,.25,1) backwards}
+ .d1 i{animation:breatheL 3.2s 1.2s ease-in-out infinite alternate}
+ .d2 i{animation:breatheR 3.2s 1.2s ease-in-out infinite alternate}
+ h1 span{animation:rise .55s calc(.55s + var(--i)*.12s) cubic-bezier(.2,1.4,.4,1) backwards}
+ .ripple{animation:ripple 1.6s .65s ease-out}
+ .ripple+.ripple{animation-delay:.95s}
+}
+@media(prefers-reduced-motion:reduce){*,dialog[open]{transition:none!important;animation:none!important}}
+@media(max-width:350px){.btn{padding:10px 6px;font-size:15px}}
+@media(min-width:600px){dialog{margin:auto;border-radius:28px}.sheet{padding:26px 28px 30px}}
+@media(min-width:860px){
+ .page{max-width:none;display:grid;grid-template-columns:minmax(420px,46%) 1fr;min-height:100vh}
+ .hero{padding:28px 48px 40px;display:flex;flex-direction:column;justify-content:center;position:sticky;top:0;height:100vh;min-height:640px}
+ .meet{height:min(50cqw,46vh);margin:0 -48px}
+ .disc,.ripple{width:46cqw;height:46cqw;margin:-23cqw 0 0 -23cqw}
+ .d1{transform:translateX(-14cqw)}.d2{transform:translateX(14cqw)}
+ h1{font-size:17cqw}h1.long{font-size:10cqw}
+ .panel{padding:44px 56px}
+ .ai{padding-bottom:56px}
+ .bar{display:none}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div class="meet">
+      <div class="discs" aria-hidden="true"><div class="disc d1"><i></i></div><div class="disc d2"><i></i></div></div>
+      <div class="ripple" aria-hidden="true"></div><div class="ripple" aria-hidden="true"></div>
+      <h1 id="userName" aria-label="陳緣圓"><span style="--i:0">陳</span><span style="--i:1">緣</span><span style="--i:2">圓</span></h1>
+    </div>
+    <div class="id">
+      <img class="avatar hidden" id="avatar" alt="">
+      <div><p class="title" id="userTitle">大學教授 / 緣圓坊</p><p class="en" id="userEnName" lang="en">Chen Yuan Yuan</p></div>
+    </div>
+    <div class="tags"><span id="tag1">TSSCI 期刊、教學型個案</span><span id="tag2">喜餅產業專家</span></div>
+    <div class="actions" id="heroActions">
+      <button class="btn primary" type="button" data-open="consult-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>預約諮詢</button>
+      <button class="btn ghost" type="button" data-open="contact-modal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>快速聯繫</button>
+      <button class="btn ghost" type="button" id="saveBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.5 3-6 7-6s7 2.500 7 6M19 7v6M16 10h6"/></svg>存入聯絡人</button>
+    </div>
+  </section>
+
+  <div class="sections">
+    <section class="panel about"><h2>專業簡介</h2><p id="aboutContent">陳緣圓教授在大學企管系任教超過15年經歷，擅長撰寫教學型個案，同時在地(新竹市)經營「緣圓坊喜餅總匯」逾30年期間，專精婚禮習俗解析與送禮規劃</p></section>
+    <section class="panel wins"><h2>關鍵成就</h2><ul id="achievementList"><li>大學任教<b>15年</b>經歷，業界超過<b>30年</b>實務經驗</li></ul></section>
+    <section class="panel ai">
+      <h2>AI 智能助教</h2>
+      <form id="diagForm">
+        <label for="diagInput">輸入您的行銷難題</label>
+        <textarea id="diagInput" rows="3" maxlength="1000" required></textarea>
+        <button class="btn dark" id="diagBtn">開始診斷</button>
+      </form>
+      <div class="answer hidden" id="diagResult" role="status"></div>
+    </section>
+  </div>
+</main>
+
+<div class="bar" id="bar"><button class="btn primary" type="button" data-open="consult-modal">預約諮詢</button></div>
+
+<dialog id="contact-modal" aria-labelledby="contactTitle"><div class="sheet">
+  <div class="head"><h2 id="contactTitle">聯絡陳教授</h2><button class="close" type="button" data-close aria-label="關閉視窗"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="links">
+    <a class="link hidden" id="lineLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c5 0 9 3 9 7s-5 7.500-9 9.500V18c-5 0-9-3-9-7s4-7 9-7z"/></svg><span><b>LINE</b></span></a>
+    <a class="link" id="mailLink" href="mailto:ammdna1206@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>Email</b><span id="mailText">ammdna1206@gmail.com</span></span></a>
+  </div>
+</div></dialog>
+
+<dialog id="consult-modal" aria-labelledby="consultTitle"><div class="sheet">
+  <div class="head"><h2 id="consultTitle">預約諮詢</h2><button class="close" type="button" data-close aria-label="關閉視窗"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form id="consultForm">
+    <div class="field"><label for="cName">您的姓名</label><input id="cName" type="text" autocomplete="name" maxlength="80" required></div>
+    <div class="field"><label for="cEmail">您的電子郵件</label><input id="cEmail" type="email" autocomplete="email" maxlength="200" required></div>
+    <div class="field"><label for="cMessage">您的問題或需求</label><textarea id="cMessage" rows="4" maxlength="3000" required></textarea></div>
+    <p class="error hidden" id="cError" role="alert"></p>
+    <button class="btn primary" id="cSubmitBtn">確認送出</button>
+  </form>
+</div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// 名片文字來自這份試算表；上方 HTML 的文字是讀取前或讀取失敗時的備用內容
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQLtAEX8w07-SBuNp4JDBQBDGAEAkba6OMBWVx92x7Dr-arIgOtdPbE6YtzIhaD_I9WS6WNxuyQvGpe/pub?gid=796031170&single=true&output=csv";
+const API_URL = "https://script.google.com/macros/s/AKfycbweV8y-nJNaOaFV-2QKSjL_f_HEBYpO6r1XNd4quDuwOEvreV6TWZOIbxZ0VL5cLcx8xA/exec";
+const $ = id => document.getElementById(id);
+const getName = () => $('userName').getAttribute('aria-label');
+
+function parseCsv(text) {
+  const rows = [[]];
+  let cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') { rows[rows.length - 1].push(cell); cell = ''; }
+    else if (c === '\n') { rows[rows.length - 1].push(cell); cell = ''; rows.push([]); }
+    else if (c !== '\r') cell += c;
+  }
+  rows[rows.length - 1].push(cell);
+  return rows;
+}
+
+function applyConfig(map) {
+  const text = { userEnName: '英文姓名', userTitle: '核心職稱', tag1: '專業標籤 A', tag2: '專業標籤 B', aboutContent: '自我介紹本文' };
+  for (const id in text) if (map[text[id]]) $(id).innerText = map[text[id]];
+  if (/^https:\/\//.test(map['個人頭像網址'] || '')) {
+    $('avatar').onload = () => $('avatar').classList.remove('hidden');
+    $('avatar').src = map['個人頭像網址'];
+  }
+  const name = map['中文姓名'];
+  if (name && name !== getName()) {
+    $('userName').setAttribute('aria-label', name);
+    $('userName').classList.toggle('long', [...name].length > 4);
+    $('userName').replaceChildren(...[...name].map((c, i) => {
+      const span = document.createElement('span');
+      span.textContent = c;
+      span.style.setProperty('--i', i);
+      return span;
+    }));
+  }
+  const items = (map['關鍵成就清單'] || '').split(/[;；\n]/).map(s => s.trim()).filter(Boolean);
+  if (items.length) $('achievementList').replaceChildren(...items.map(s => {
+    const li = document.createElement('li');
+    // 年數放大顯示，文字內容不變
+    li.append(...s.split(/(\d+\s*年)/).filter(Boolean).map(part => {
+      if (!/^\d+\s*年$/.test(part)) return part;
+      const b = document.createElement('b');
+      b.textContent = part;
+      return b;
+    }));
+    return li;
+  }));
+  const mail = map['Email 聯絡'];
+  if (mail) { $('mailLink').href = 'mailto:' + mail; $('mailText').textContent = mail; }
+  // 試算表填了真正的網址才顯示 LINE
+  const line = map['LINE 連結'] || '';
+  if (/^https:\/\//.test(line)) { $('lineLink').href = line; $('lineLink').classList.remove('hidden'); }
+}
+
+fetch(CSV_URL).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(t => applyConfig(Object.fromEntries(parseCsv(t).filter(r => r.length > 1).map(r => [r[0].trim(), r[1].trim()]))))
+  .catch(e => console.error('名片資料讀取失敗', e));
+
+// 直接開啟時用 google.script.run；嵌在協作平台時改用網址傳送
+function callServer(action, data) {
+  if (window.google && google.script && google.script.run) {
+    const fn = action === 'booking' ? 'processConsultation' : 'callGeminiOnServer';
+    return new Promise((resolve, reject) => google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](data));
+  }
+  return fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, data }) }).then(r => r.json());
+}
+
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => $(b.dataset.open).showModal()));
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {
+  if (e.target === d || e.target.closest('[data-close]')) d.close();
+}));
+
+$('consultForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = $('cSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = '傳送中…';
+  $('cError').classList.add('hidden');
+  let error = '連線失敗，請稍後再試，或改用 Email 聯絡。';
+  try {
+    const res = await callServer('booking', { name: $('cName').value, email: $('cEmail').value, message: $('cMessage').value });
+    error = res && res.status === 'success' ? '' : (res && res.message) || error;
+  } catch (err) { console.error(err); }
+  btn.disabled = false;
+  btn.textContent = '確認送出';
+  if (error) {
+    $('cError').textContent = '預約沒有送出：' + error;
+    $('cError').classList.remove('hidden');
+    return;
+  }
+  e.target.reset();
+  $('consult-modal').close();
+  showToast('預約已送出');
+});
+
+$('diagForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const question = $('diagInput').value.trim();
+  if (!question) return;
+  const btn = $('diagBtn');
+  btn.disabled = true;
+  btn.textContent = '分析中…';
+  let answer = 'AI 助教暫時無法連線，請稍後再試。';
+  try {
+    const res = await callServer('ai', question);
+    answer = res.text || res.message || answer;
+  } catch (err) { console.error(err); }
+  $('diagResult').innerText = answer;
+  $('diagResult').classList.remove('hidden');
+  btn.disabled = false;
+  btn.textContent = '開始診斷';
+});
+
+$('saveBtn').addEventListener('click', () => {
+  const esc = s => s.trim().replace(/([\\,;])/g, '\\$1');
+  const name = getName();
+  const card = ['BEGIN:VCARD', 'VERSION:3.0', `N:;${esc(name)};;;`, `FN:${esc(name)}`, 'ORG:緣圓坊', `TITLE:${esc($('userTitle').innerText)}`, `EMAIL:${$('mailText').textContent}`, 'END:VCARD', ''].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([card], { type: 'text/vcard;charset=utf-8' }));
+  a.download = name + '.vcf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  showToast('聯絡人檔案已下載，開啟即可存入');
+});
+
+let toastTimer;
+function showToast(msg) {
+  $('toast').textContent = msg;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 4000);
+}
+
+// 手機往下滑、看不到上方按鈕時，底部出現預約按鈕
+new IntersectionObserver(([entry]) => $('bar').classList.toggle('show', !entry.isIntersecting)).observe($('heroActions'));
+</script>
+</body>
+</html>
