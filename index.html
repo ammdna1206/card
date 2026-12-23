@@ -25,7 +25,7 @@
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:'Noto Sans TC',system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.7}
-button,input,textarea{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:inherit}
 .hidden{display:none!important}
@@ -48,7 +48,7 @@ h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:cen
 h1 span{display:block;width:1.05em;text-align:center}
 h1.long{font-size:13cqw}
 .id{display:flex;align-items:center;gap:14px;margin-top:14px}
-.avatar{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.avatar{width:92px;height:92px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
 .en{font-size:17px;font-weight:500;letter-spacing:.02em}
 .title{font-size:22px;line-height:1.4;font-weight:700}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -75,8 +75,11 @@ li{font-size:18px;font-weight:700;line-height:1.5}
 li b{font:900 46px/1.15 'Noto Serif TC',serif;color:var(--red-deep);margin:0 4px}
 .ai{background:var(--pink);padding-bottom:112px}
 label{display:block;font-size:16px;font-weight:500;margin-bottom:6px}
-input,textarea{width:100%;padding:13px 16px;font-size:16px;background:#fff;border:2px solid var(--ink);border-radius:16px;resize:vertical}
-input:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
+input,select,textarea{width:100%;padding:13px 16px;font-size:16px;background:#fff;border:2px solid var(--ink);border-radius:16px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0}
+select{appearance:none;cursor:pointer;padding-right:48px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A0B0B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/22px}
+::placeholder{color:var(--muted);opacity:1}
+.note{font-size:15px;color:var(--muted);margin-bottom:12px}
 .ai .dark{margin-top:12px;min-height:56px}
 .answer{margin-top:16px;padding:18px;background:#fff;border-radius:16px;overflow-wrap:anywhere}
 
@@ -158,7 +161,7 @@ dialog::backdrop{background:rgba(42,11,11,.65)}
   </section>
 
   <div class="sections">
-    <section class="panel about"><h2>專業簡介</h2><p id="aboutContent">陳緣圓教授在大學企管系任教超過15年經歷，擅長撰寫教學型個案，同時在地(新竹市)經營「緣圓坊喜餅總匯」逾30年期間，專精婚禮習俗解析與送禮規劃</p></section>
+    <section class="panel about"><h2>專業簡介</h2><p id="aboutContent">陳緣圓教授於大學企管系任教超過 15 年，擅長撰寫教學型個案，並在新竹市經營「緣圓坊喜餅總匯」逾 30 年，專精婚禮習俗解析與送禮規劃。</p></section>
     <section class="panel wins"><h2>關鍵成就</h2><ul id="achievementList"><li>大學任教<b>15年</b>經歷，業界超過<b>30年</b>實務經驗</li></ul></section>
     <section class="panel ai">
       <h2>AI 智能助教</h2>
@@ -187,7 +190,10 @@ dialog::backdrop{background:rgba(42,11,11,.65)}
   <form id="consultForm">
     <div class="field"><label for="cName">您的姓名</label><input id="cName" type="text" autocomplete="name" maxlength="80" required></div>
     <div class="field"><label for="cEmail">您的電子郵件</label><input id="cEmail" type="email" autocomplete="email" maxlength="200" required></div>
-    <div class="field"><label for="cMessage">您的問題或需求</label><textarea id="cMessage" rows="4" maxlength="3000" required></textarea></div>
+    <div class="field"><label for="cType">諮詢類型</label><select id="cType" required><option value="">請選擇</option><option>教學個案</option><option>喜餅婚禮</option><option>其他</option></select></div>
+    <div class="field"><label for="cTime">希望時段（選填）</label><input id="cTime" type="text" maxlength="100" placeholder="例如：平日晚上、週六下午"></div>
+    <div class="field"><label for="cMessage">您的問題或需求</label><textarea id="cMessage" rows="4" maxlength="2800" required></textarea></div>
+    <p class="note">您的資料僅用於回覆這次諮詢。</p>
     <p class="error hidden" id="cError" role="alert"></p>
     <button class="btn primary" id="cSubmitBtn">確認送出</button>
   </form>
@@ -241,9 +247,9 @@ function applyConfig(map) {
   const items = (map['關鍵成就清單'] || '').split(/[;；\n]/).map(s => s.trim()).filter(Boolean);
   if (items.length) $('achievementList').replaceChildren(...items.map(s => {
     const li = document.createElement('li');
-    // 年數放大顯示，文字內容不變
-    li.append(...s.split(/(\d+\s*年)/).filter(Boolean).map(part => {
-      if (!/^\d+\s*年$/.test(part)) return part;
+    // 年數與篇數放大顯示，文字內容不變
+    li.append(...s.split(/(\d+\s*[年篇])/).filter(Boolean).map(part => {
+      if (!/^\d+\s*[年篇]$/.test(part)) return part;
       const b = document.createElement('b');
       b.textContent = part;
       return b;
@@ -283,7 +289,7 @@ $('consultForm').addEventListener('submit', async e => {
   $('cError').classList.add('hidden');
   let error = '連線失敗，請稍後再試，或改用 Email 聯絡。';
   try {
-    const res = await callServer('booking', { name: $('cName').value, email: $('cEmail').value, message: $('cMessage').value });
+    const res = await callServer('booking', { name: $('cName').value, email: $('cEmail').value, message: `諮詢類型：${$('cType').value}\n希望時段：${$('cTime').value.trim() || '未填'}\n\n${$('cMessage').value}` });
     error = res && res.status === 'success' ? '' : (res && res.message) || error;
   } catch (err) { console.error(err); }
   btn.disabled = false;
